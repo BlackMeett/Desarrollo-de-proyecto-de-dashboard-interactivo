@@ -469,7 +469,19 @@ with tab3:
         "Puede descargar una plantilla de ejemplo con 5 registros reales del conjunto de prueba:"
     )
 
-    sample_csv = df_test[REQUIRED_RAW_COLS].head(5).to_csv(sep=";", index=False).encode("utf-8")
+    if all(c in df_test.columns for c in REQUIRED_RAW_COLS):
+        sample_df = df_test[REQUIRED_RAW_COLS].head(5)
+    elif os.path.exists("bank-full.csv"):
+        sample_df = pd.read_csv("bank-full.csv", sep=";")[REQUIRED_RAW_COLS].head(5)
+    else:
+        sample_df = pd.DataFrame([
+            {"age": 58, "job": "management", "marital": "married", "education": "tertiary", "default": "no", "balance": 2143, "housing": "yes", "loan": "no", "contact": "cellular", "day": 5, "month": "may", "campaign": 1, "pdays": -1, "previous": 0, "poutcome": "unknown"},
+            {"age": 44, "job": "technician", "marital": "single", "education": "secondary", "default": "no", "balance": 29, "housing": "yes", "loan": "no", "contact": "cellular", "day": 15, "month": "aug", "campaign": 2, "pdays": 180, "previous": 2, "poutcome": "success"},
+            {"age": 33, "job": "entrepreneur", "marital": "married", "education": "secondary", "default": "no", "balance": 2, "housing": "yes", "loan": "yes", "contact": "unknown", "day": 8, "month": "may", "campaign": 1, "pdays": -1, "previous": 0, "poutcome": "unknown"},
+            {"age": 62, "job": "retired", "marital": "married", "education": "tertiary", "default": "no", "balance": 4520, "housing": "no", "loan": "no", "contact": "cellular", "day": 20, "month": "oct", "campaign": 1, "pdays": 92, "previous": 3, "poutcome": "success"},
+            {"age": 29, "job": "admin.", "marital": "single", "education": "tertiary", "default": "no", "balance": 610, "housing": "no", "loan": "no", "contact": "cellular", "day": 12, "month": "jun", "campaign": 3, "pdays": -1, "previous": 0, "poutcome": "unknown"},
+        ])
+    sample_csv = sample_df.to_csv(sep=";", index=False).encode("utf-8")
     st.download_button(
         label="⬇️ Descargar CSV de ejemplo (5 registros)",
         data=sample_csv,
