@@ -23,7 +23,6 @@ from sklearn.tree import DecisionTreeClassifier
 
 st.set_page_config(
     page_title="Bank Marketing Predictor | Grupo 12 - USS",
-    page_icon="🏦",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -189,12 +188,12 @@ df_test["y_true"] = bundle["test_y"]
 df_test["prob_yes"] = bundle["test_probs"]
 
 # --- HEADER & BUSINESS CONTEXT (Req. 9.6) ---
-st.title("🏦 Priorización Inteligente de Campañas de Depósitos a Plazo")
+st.title("Priorización Inteligente de Campañas de Depósitos a Plazo")
 st.caption(
     "Universidad San Sebastián | Introducción a la Ciencia de Datos — Solemne III | Grupo 12 (Semilla = 12) | Metodología CRISP-DM 1.0"
 )
 
-with st.expander("📌 Contexto de Negocio, Fuente de Datos y Hallazgo Operativo (Requisito 9.6)", expanded=True):
+with st.expander("Contexto de Negocio, Fuente de Datos y Hallazgo Operativo (Requisito 9.6)", expanded=True):
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown(
@@ -213,7 +212,7 @@ with st.expander("📌 Contexto de Negocio, Fuente de Datos y Hallazgo Operativo
         )
 
 # --- SIDEBAR EXPLORATION CONTROLS (Req. 9.6: >= 2 controls updating charts & KPIs) ---
-st.sidebar.header("🎛️ Controles de Exploración")
+st.sidebar.header("Controles de Exploración")
 st.sidebar.markdown("Ajuste los filtros y el umbral de decisión para simular estrategias de contacto:")
 
 threshold = st.sidebar.slider(
@@ -248,11 +247,11 @@ selected_age = st.sidebar.slider(
 )
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("🔗 **Repositorio GitHub:** [Ver código fuente](https://github.com/BlackMeett/Desarrollo-de-proyecto-de-dashboard-interactivo)")
+st.sidebar.markdown("**Repositorio GitHub:** [Ver código fuente](https://github.com/BlackMeett/Desarrollo-de-proyecto-de-dashboard-interactivo)")
 
 
 if not selected_contacts or not selected_poutcomes:
-    st.warning("⚠️ Seleccione al menos una categoría en 'Canal de contacto' y 'Resultado campaña previa' para visualizar los resultados.")
+    st.warning("Seleccione al menos una categoría en 'Canal de contacto' y 'Resultado campaña previa' para visualizar los resultados.")
     st.stop()
 
 df_filtered = df_test[
@@ -262,7 +261,7 @@ df_filtered = df_test[
 ].copy()
 
 if df_filtered.empty:
-    st.warning("⚠️ Ningún registro del conjunto de prueba coincide con los filtros actuales. Amplíe el rango de filtros.")
+    st.warning("Ningún registro del conjunto de prueba coincide con los filtros actuales. Amplíe el rango de filtros.")
     st.stop()
 
 df_filtered["y_pred"] = (df_filtered["prob_yes"] >= threshold).astype(int)
@@ -280,9 +279,9 @@ calls_pct = (y_pred_f.mean()) * 100
 
 tab1, tab2, tab3 = st.tabs(
     [
-        "📊 1. Evaluación del Modelo y Exploración",
-        "🧍 2. Predicción Individual (Formulario)",
-        "📂 3. Predicción por Lotes (Carga CSV)",
+        "1. Evaluación del Modelo y Exploración",
+        "2. Predicción Individual (Formulario)",
+        "3. Predicción por Lotes (Carga CSV)",
     ]
 )
 
@@ -351,7 +350,7 @@ with tab1:
         )
         st.dataframe(df_comp, use_container_width=True, hide_index=True)
         st.info(
-            "📌 **Decisión de Selección (Req. 5.3):** Se selecciona **Random Forest Balanceado** porque logra el mayor "
+            "**Decisión de Selección (Req. 5.3):** Se selecciona **Random Forest Balanceado** porque logra el mayor "
             "ROC-AUC (**0,7846**), PR-AUC (**0,4214**) y F1 (**0,4354**), superando ampliamente a la Línea Base (ROC-AUC 0,6318)."
         )
     with col_t2:
@@ -404,7 +403,7 @@ with tab2:
             previous_in = st.number_input("Contactos en campañas previas (previous)", min_value=0, max_value=100, value=0, step=1)
             poutcome_in = st.selectbox("Resultado campaña previa (poutcome)", ["unknown", "success", "failure", "other"])
 
-        submitted = st.form_submit_button("🔍 Evaluar Cliente")
+        submitted = st.form_submit_button("Evaluar Cliente")
 
     if submitted:
         # Explicit validation checks (Req. 9.4)
@@ -418,7 +417,7 @@ with tab2:
 
         if errors:
             for err in errors:
-                st.error(f"❌ Dato inválido: {err} Corrija el campo y vuelva a presionar 'Evaluar Cliente'.")
+                st.error(f"Dato inválido: {err} Corrija el campo y vuelva a presionar 'Evaluar Cliente'.")
         else:
             raw_row = pd.DataFrame(
                 [
@@ -448,9 +447,9 @@ with tab2:
             res_col1, res_col2 = st.columns([1, 1.4])
             with res_col1:
                 if pred_class == 1:
-                    st.success(f"### ✅ PRIORIZAR LLAMADA (Clase: Sí suscribe)")
+                    st.success(f"### PRIORIZAR LLAMADA (Clase: Sí suscribe)")
                 else:
-                    st.warning(f"### ⏸️ BAJA PRIORIDAD (Clase: No suscribe)")
+                    st.warning(f"### BAJA PRIORIDAD (Clase: No suscribe)")
                 st.metric("Probabilidad Estimada de Suscripción", f"{prob_pred*100:.2f}%", f"Umbral activo: {threshold*100:.0f}%")
             with res_col2:
                 st.markdown("**Variables derivadas calculadas automáticamente (Ingeniería IA, Req. 3.4):**")
@@ -483,7 +482,7 @@ with tab3:
         ])
     sample_csv = sample_df.to_csv(sep=";", index=False).encode("utf-8")
     st.download_button(
-        label="⬇️ Descargar CSV de ejemplo (5 registros)",
+        label="Descargar CSV de ejemplo (5 registros)",
         data=sample_csv,
         file_name="ejemplo_clientes_bank.csv",
         mime="text/csv",
@@ -494,19 +493,19 @@ with tab3:
         try:
             raw_bytes = uploaded_file.getvalue()
             if len(raw_bytes) == 0:
-                st.error("❌ El archivo CSV está vacío. Suba un archivo con encabezados y al menos una fila.")
+                st.error("El archivo CSV está vacío. Suba un archivo con encabezados y al menos una fila.")
             else:
                 text_preview = raw_bytes.decode("utf-8", errors="replace")
                 sep = ";" if text_preview.splitlines()[0].count(";") >= text_preview.splitlines()[0].count(",") else ","
                 df_up = pd.read_csv(uploaded_file, sep=sep)
 
                 if df_up.empty:
-                    st.error("❌ El archivo no contiene filas de datos.")
+                    st.error("El archivo no contiene filas de datos.")
                 else:
                     missing_cols = [c for c in REQUIRED_RAW_COLS if c not in df_up.columns]
                     if missing_cols:
                         st.error(
-                            f"❌ Faltan las siguientes columnas obligatorias en el CSV: `{', '.join(missing_cols)}`. "
+                            f"Faltan las siguientes columnas obligatorias en el CSV: `{', '.join(missing_cols)}`. "
                             "Descargue el CSV de ejemplo arriba para verificar los nombres exactos."
                         )
                     else:
@@ -514,7 +513,7 @@ with tab3:
                         if df_sub.isnull().any().any():
                             null_cols = df_sub.columns[df_sub.isnull().any()].tolist()
                             st.error(
-                                f"❌ Se detectaron valores nulos/vacíos en las columnas: `{', '.join(null_cols)}`. "
+                                f"Se detectaron valores nulos/vacíos en las columnas: `{', '.join(null_cols)}`. "
                                 "Complete los valores o use `'unknown'` en variables categóricas antes de subir."
                             )
                         else:
@@ -532,21 +531,21 @@ with tab3:
                             df_out["prioridad"] = np.where(probs_batch >= threshold, "Alta (Llamar)", "Baja")
 
                             st.success(
-                                f"✅ Se procesaron **{len(df_out):,} registros** correctamente. "
+                                f"Se procesaron **{len(df_out):,} registros** correctamente. "
                                 f"Clientes priorizados ('yes' con umbral {threshold:.2f}): **{(preds_batch == 'yes').sum():,}**."
                             )
                             st.dataframe(df_out, use_container_width=True)
                             out_csv = df_out.to_csv(sep=";", index=False).encode("utf-8")
                             st.download_button(
-                                label="⬇️ Descargar Resultados Predichos (.csv)",
+                                label="Descargar Resultados Predichos (.csv)",
                                 data=out_csv,
                                 file_name="predicciones_grupo12.csv",
                                 mime="text/csv",
                             )
         except ValueError as ve:
             st.error(
-                f"❌ Error de formato numérico en el archivo CSV ({ve}). "
+                f"Error de formato numérico en el archivo CSV ({ve}). "
                 "Verifique que columnas como `age`, `balance`, `day`, `campaign`, `pdays` y `previous` contengan solo números."
             )
         except Exception as ex:
-            st.error(f"❌ No se pudo procesar el archivo CSV: {ex}. Verifique la codificación UTF-8 y el separador (`;` o `,`).")
+            st.error(f"No se pudo procesar el archivo CSV: {ex}. Verifique la codificación UTF-8 y el separador (`;` o `,`).")
